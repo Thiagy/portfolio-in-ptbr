@@ -1,240 +1,143 @@
-<!DOCTYPE html>
-<html lang="pt-br">
+<!doctype html>
+<html lang="pt-BR">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <!--Link cdn font awesome-->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous" referrerpolicy="no-referrer"/>
-
-    <!--Link cdn Animate On Scroll Library-->
-    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
-
-    <!--Link cdn font size Poppins-->
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
-
-    <!--Particles.js-->
-    <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
-
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#101713">
+    <meta name="description" content="Portfólio de Thiago Rodrigues, desenvolvedor JavaScript full stack. Conheça o Invibe, a Barbearia Nunes, a Academia Smart e a Agenda do Olhar.">
+    <title>Thiago Rodrigues — Desenvolvedor full stack</title>
+    <link rel="preload" href="fonts/dm-sans/latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="fonts/instrument-serif/italic-latin.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="style.css">
-
-    <title>Meu Portfólio | Thiago Rodrigues.</title>
-
+    <script src="src/menu.js" defer></script>
+    <script src="src/portrait.js" defer></script>
+    <script src="src/slider.js" defer></script>
 </head>
 <body>
-
-
-    <!--Navigation-->
-    <header id="idheader">
-
-        <div id="logo">Portfólio</div>
-
-        <nav id="box-nav">
-
-            <a href="#main-content" class="div_mirror" id="home-option">Home</a>
-            <a href="#about-me" class="div_mirror" id="about-me-option">Sobre</a>
-            <a href="#my-skills" class="div_mirror" id="skills-option">Habilidades</a>
-            <a href="#latest-projects" class="div_mirror" id="latest-projects-option">Projetos</a>
-            <a href="#education" class="div_mirror" id="education-option">Educação</a>
-
-        </nav>
-
-        <div id="box-nav-mobile">
-            <div class="litle-bar"></div>
-            <div class="litle-bar"></div>
-            <div class="litle-bar"></div>
+    <a class="skip-link" href="#main-content">Pular para o conteúdo</a>
+    <header class="site-header">
+        <div class="shell header-inner">
+            <a class="wordmark" href="#main-content" aria-label="Thiago Rodrigues, início"><span class="brand-mark" aria-hidden="true"></span>Thiago Rodrigues</a>
+            <button id="menu-toggle" class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" hidden>Menu <span aria-hidden="true"></span></button>
+            <nav id="site-nav" class="site-nav" aria-label="Navegação principal">
+                <a href="#latest-projects">Projetos</a>
+                <a href="#about-me">Sobre</a>
+                <a href="#my-skills">Habilidades</a>
+                <a href="#education">Formação</a>
+                <a class="nav-contact" href="#contact">Contato <span class="arrow-icon" aria-hidden="true"></span></a>
+            </nav>
         </div>
     </header>
-    
-    <main>
-        <!--Main content-->
-        <section id="main-content" class="div-flex">
-
-            <div id="particles-js"></div>
-
-            <div class="main-text" data-aos="zoom-in-down" data-aos-duration="3000">
-
-                <h1>Olá, sou eu,</h1>
-                <h2>Thiago Rodrigues</h2>
-
-                <h2><span id="Im-a-developer-1"></span></h2>
-
-                <p id="myExperienceText-1"></p>
-                <br>
-                <p id="myExperienceText-2"></p>
-
-                <div class="box-button-read-more">
-                    <button id="btn-read-more-main-content">Ler mais</button>
-                </div>
-
-                <div id="box-social-media">
-                    <a href="https://www.linkedin.com/in/thiago-rodrigues-software/" target="_blank" class="box-icons div_mirror">
-                            <i class="fa-brands fa-linkedin"></i>
-                    </a>
-                    <a href="https://github.com/Thiagy" target="_blank" class="box-icons div_mirror">
-                        <i class="fa-brands fa-github"></i>
-                    </a>
-                    <a href="https://www.instagram.com/thiagomamuty2019/" target="_blank" class="box-icons div_mirror">
-                        <i class="fa-brands fa-instagram"></i>
-                    </a>
-                    <a href="curriculo/thiago-curriculo.pdf" download="thiago-curriculo.pdf" class="box-icons-curriculum div_mirror">
-                        Download CV
-                    </a>
+    <main id="main-content">
+        <section class="shell hero" aria-labelledby="hero-title">
+            <div class="hero-copy">
+                <p class="role-line">Desenvolvedor JavaScript full stack</p>
+                <h1 id="hero-title">Thiago<br><em>Rodrigues</em><span class="name-dot">.</span></h1>
+                <p class="hero-intro">Desenvolvo redes sociais e sistemas de gestão, da primeira tela ao banco de dados.</p>
+                <div class="hero-actions">
+                    <a class="button primary" href="#latest-projects">Ver projetos <span aria-hidden="true">↓</span></a>
+                    <a class="button secondary" href="curriculo/thiago-curriculo.pdf" download="thiago-curriculo.pdf">Baixar currículo <span class="download-icon" aria-hidden="true"></span></a>
                 </div>
             </div>
-
-            <div class="main-image" data-aos="zoom-in-down" data-aos-duration="2000">
-
-                <figure id="box-image" >
-                    <img src="imgs/eu.png" alt="Portfolio de Thiago rodrigues">
-                </figure>
-
+            <div class="portrait-stage">
+                <canvas id="portrait-contours" aria-hidden="true"></canvas>
+                <div class="portrait-crop"><img class="portrait" src="imgs/eu.png" width="660" height="747" alt="Retrato de Thiago Rodrigues" fetchpriority="high"></div>
             </div>
-
-            <a href="" id="whatsapp-icon">
-                <i class="fa-brands fa-whatsapp"></i>
-            </a>
         </section>
 
-        <!--About me-->
-        <section id="about-me" class="div-flex">
-
-            <div class="main-text">
-
-                <h1>Sobre mim</h1>
-
-                <h2>Eu sou <span id="Im-a-developer-2"></span></h2>
-
-                <p id="about-me-text-1"></p>
-                <br>
-                <p id="about-me-text-2"></p>
-
-                <div class="box-button-read-more">
-                    <button id="btn-read-more-about-me">Ler mais</button>
-                </div>
-
-            </div>
-
-        </section>
-
-        <!--My Skills-->
-        <section id="my-skills">
-
-            <h1 id="my-skills-title" data-aos="fade-up" data-aos-duration="2000">Minhas <span>Habilidades.</span></h1>
-
-            <!--div div-flex-box-services-->
-            <div id="div-flex-box-my-skills">
-
-                <div id="skills-front-end" data-aos="zoom-in-up" data-aos-duration="2000">
-
-                    <h3>Front-end<span>.</span></h3>
-
-                    <p class="technology" id="languages-front-end"></p><!--Front End Technology List.-->
-
-                </div>
-
-                <div id="skills-back-end" data-aos="zoom-in-up" data-aos-duration="2000">
-
-                    <h3>Back-end<span>.</span></h3>
-
-                    <p class="technology" id="languages-back-end"></p><!--Back End Technology List.-->
-
-                </div>
-
-            </div>
-
-        </section>
-
-        <!--Latest Projects-->
-        <section id="latest-projects">
-
-            <h1 id="latest-projects-title" data-aos="fade-up" data-aos-duration="2000">Projetos <span>recentes</span></h1>
-
-            <div class="project-carousel">
-                <button type="button" class="project-arrow" id="previous-project" aria-label="Projeto anterior" aria-controls="project-slides" disabled></button>
-                <div id="project-slides">
-                    <a class="project-card" href="https://invibe-front.onrender.com/" target="_blank" rel="noopener noreferrer" aria-label="Abrir Invibe">
-                        <div class="project-cover">
-                            <img src="imgs/projects-images/invibe.webp" width="784" height="1536" loading="lazy" alt="Feed do Invibe com stories e uma publicação">
+        <section id="latest-projects" class="section projects-section" aria-labelledby="latest-projects-title">
+            <div class="shell">
+                <h2 class="section-heading" id="latest-projects-title">Projetos <em>recentes.</em></h2>
+                <div class="project-carousel">
+                    <button type="button" class="project-arrow" id="previous-project" aria-label="Projeto anterior" aria-controls="project-slides" disabled></button>
+                    <div id="project-slides">
+                        <a class="project-card" href="https://invibe-front.onrender.com/" target="_blank" rel="noopener noreferrer" aria-label="Abrir Invibe">
+                            <div class="project-cover">
+                                <img src="imgs/projects-images/invibe.webp" width="784" height="1536" loading="lazy" alt="Feed do Invibe com stories e uma publicação">
+                            </div>
+                            <span class="project-link">Invibe <span class="arrow-icon" aria-hidden="true"></span></span>
                             <p class="project-description">Rede social com stories, publicações e conversas em tempo real.</p>
-                        </div>
-                        <span class="project-link">Invibe <span aria-hidden="true">↗&#xfe0e;</span></span>
-                    </a>
-                    <a class="project-card" href="https://barbearia-web.thiagotx2019.workers.dev/" target="_blank" rel="noopener noreferrer" aria-label="Abrir Barbearia Nunes">
-                        <div class="project-cover">
-                            <img src="imgs/projects-images/barbearia-nunes.webp" width="785" height="1536" loading="lazy" alt="Página inicial da Barbearia Nunes com a opção de reservar horário">
+                        </a>
+                        <a class="project-card" href="https://barbearia-web.thiagotx2019.workers.dev/" target="_blank" rel="noopener noreferrer" aria-label="Abrir Barbearia Nunes">
+                            <div class="project-cover">
+                                <img src="imgs/projects-images/barbearia-nunes.webp" width="785" height="1536" loading="lazy" alt="Página inicial da Barbearia Nunes com a opção de reservar horário">
+                            </div>
+                            <span class="project-link">Barbearia Nunes <span class="arrow-icon" aria-hidden="true"></span></span>
                             <p class="project-description">Agendamento de cortes e serviços com o barbeiro escolhido.</p>
-                        </div>
-                        <span class="project-link">Barbearia Nunes <span aria-hidden="true">↗&#xfe0e;</span></span>
-                    </a>
-                    <a class="project-card" href="https://academia-smart-front.pages.dev/?academia=academia-smart" target="_blank" rel="noopener noreferrer" aria-label="Abrir Academia Smart">
-                        <div class="project-cover">
-                            <img src="imgs/projects-images/academia-smart.webp" width="709" height="1536" loading="lazy" alt="Página inicial da Academia Smart com as modalidades e o acesso para alunos">
+                        </a>
+                        <a class="project-card" href="https://academia-smart-front.pages.dev/?academia=academia-smart" target="_blank" rel="noopener noreferrer" aria-label="Abrir Academia Smart">
+                            <div class="project-cover">
+                                <img src="imgs/projects-images/academia-smart.webp" width="709" height="1536" loading="lazy" alt="Página inicial da Academia Smart com as modalidades e o acesso para alunos">
+                            </div>
+                            <span class="project-link">Academia Smart <span class="arrow-icon" aria-hidden="true"></span></span>
                             <p class="project-description">Gestão de alunos, planos e acompanhamento de treinos.</p>
-                        </div>
-                        <span class="project-link">Academia Smart <span aria-hidden="true">↗&#xfe0e;</span></span>
-                    </a>
-                    <a class="project-card" href="https://agenda-do-olhar.thiagotx2019.workers.dev/" target="_blank" rel="noopener noreferrer" aria-label="Abrir Agenda do Olhar">
-                        <div class="project-cover">
-                            <img src="imgs/projects-images/agenda-do-olhar.webp" width="790" height="1536" loading="lazy" alt="Página inicial do Agenda do Olhar com serviços de cílios e sobrancelhas">
+                        </a>
+                        <a class="project-card" href="https://agenda-do-olhar.thiagotx2019.workers.dev/" target="_blank" rel="noopener noreferrer" aria-label="Abrir Agenda do Olhar">
+                            <div class="project-cover">
+                                <img src="imgs/projects-images/agenda-do-olhar.webp" width="790" height="1536" loading="lazy" alt="Página inicial do Agenda do Olhar com serviços de cílios e sobrancelhas">
+                            </div>
+                            <span class="project-link">Agenda do Olhar <span class="arrow-icon" aria-hidden="true"></span></span>
                             <p class="project-description">Agendamento de procedimentos de cílios e sobrancelhas por profissional e horário.</p>
-                        </div>
-                        <span class="project-link">Agenda do Olhar <span aria-hidden="true">↗&#xfe0e;</span></span>
-                    </a>
+                        </a>
+                    </div>
+                    <button type="button" class="project-arrow" id="next-project" aria-label="Próximo projeto" aria-controls="project-slides"></button>
                 </div>
-                <button type="button" class="project-arrow" id="next-project" aria-label="Próximo projeto" aria-controls="project-slides"></button>
             </div>
         </section>
 
-        <!--Education-->
-        <section id="education">
-
-            <h1 id="education-title" data-aos="fade-up" data-aos-duration="2000">Formação</h1>
-
-           <div data-aos="zoom-in-up" data-aos-duration="2000">
-                <h2>Graduação<span>:</span></h2>
-                <p id="text-my-undergraduate-degree"></p>
-           </div>
-
-           <div data-aos="zoom-in-up" data-aos-duration="2000">
-                <h2>Pós-graduação<span>:</span></h2>
-                <p id="text-my-post-graduate"></p>
+        <section id="about-me" class="section shell about-section" aria-labelledby="about-title">
+            <div class="split-layout">
+                <h2 class="section-heading" id="about-title">Sobre <em>mim.</em></h2>
+                <div class="about-copy">
+                    <p class="lead">Gosto de entender como as coisas funcionam. Foi assim na mecânica e continua sendo assim no software.</p>
+                    <p>Trabalho como desenvolvedor JavaScript full stack freelancer desde 2021. No Invibe, construí o feed, os stories e as conversas em tempo real. Nos sistemas de gestão, meu trabalho vai do agendamento de um horário ao painel de quem administra o negócio.</p>
+                    <details class="more-about">
+                        <summary>Minha trajetória <span class="disclosure-icon" aria-hidden="true"></span></summary>
+                        <p>Desde a infância, quando vendia picolé no Nordeste, aprendi a persistir diante das dificuldades. Levei esse hábito para a programação. Gosto de investigar um erro até entender sua causa e de testar a solução na prática.</p>
+                        <p>Sou formado em Análise e Desenvolvimento de Sistemas e pós-graduado em Engenharia de Software. Quero continuar estudando e fazer um mestrado na área.</p>
+                    </details>
+                </div>
             </div>
-
-            <div data-aos="zoom-in-up" data-aos-duration="2000">
-                <h2>Cursos Profissionalizantes<span>:</span></h2>
-                <p id="text-my-professional-courses"></p>
-            </div>
-
         </section>
 
+        <section id="my-skills" class="section skills-section" aria-labelledby="skills-title">
+            <div class="shell split-layout">
+                <h2 class="section-heading" id="skills-title">Habilidades<em>.</em></h2>
+                <div class="skills-list">
+                    <div><h3>Interfaces</h3><p>JavaScript, TypeScript, React, Angular, HTML, CSS, Sass e Tailwind CSS.</p></div>
+                    <div><h3>APIs e dados</h3><p>Node.js, Express, WebSocket, MongoDB, PostgreSQL, MySQL, Mongoose e Prisma.</p></div>
+                    <div><h3>Entrega</h3><p>Git, GitHub, Cloudflare, Vercel e Render.</p></div>
+                </div>
+            </div>
+        </section>
+
+        <section id="education" class="section shell" aria-labelledby="education-title">
+            <div class="split-layout">
+                <h2 class="section-heading" id="education-title">Formação<em>.</em></h2>
+                <div class="education-list">
+                    <article><p class="education-type">Pós-graduação</p><h3>Engenharia de Software</h3><p>UniGoiás <span>·</span> 2023–2024</p></article>
+                    <article><p class="education-type">Graduação</p><h3>Análise e Desenvolvimento de Sistemas</h3><p>UniGoiás <span>·</span> 2020–2023</p></article>
+                    <details class="more-about"><summary>Cursos complementares <span class="disclosure-icon" aria-hidden="true"></span></summary>
+                        <ul><li>Desenvolvedor JavaScript Full Stack — OneBitCode, 2021</li><li>Python e Java com orientação a objetos — Curso em Vídeo, 2020</li></ul>
+                    </details>
+                </div>
+            </div>
+        </section>
     </main>
-    <!--Footer-->
-    <footer>
-        
-        <p id="myName">
-            Email: <span>thiagotx2019@gmail.com</span> <br>
-            Cel: <span>+55 64 996753372</span>
-        </p>
-
+    <footer id="contact" class="contact-section">
+        <div class="shell">
+            <div class="contact-main">
+                <div><p class="role-line">Contato</p><h2>Vamos <em>conversar?</em></h2></div>
+                <div class="contact-links">
+                    <a href="mailto:thiagotx2019@gmail.com">thiagotx2019@gmail.com <span class="arrow-icon" aria-hidden="true"></span></a>
+                    <a href="https://wa.me/5564996753372" target="_blank" rel="noopener noreferrer">WhatsApp <span class="arrow-icon" aria-hidden="true"></span></a>
+                </div>
+            </div>
+            <div class="footer-base">
+                <a class="wordmark" href="#main-content"><span class="brand-mark" aria-hidden="true"></span>Thiago Rodrigues</a>
+                <nav aria-label="Redes sociais"><a href="https://github.com/Thiagy" target="_blank" rel="noopener noreferrer">GitHub</a><a href="https://www.linkedin.com/in/thiago-rodrigues-software/" target="_blank" rel="noopener noreferrer">LinkedIn</a><a href="https://www.instagram.com/thiagomamuty2019/" target="_blank" rel="noopener noreferrer">Instagram</a></nav>
+            </div>
+        </div>
     </footer>
-
-    <!--Animate On Scroll Library-->
-    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
-
-    <script>
-        AOS.init();
-    </script>
-      
-    <script src="src/headerScroll.js"></script>
-    <script src="src/mirror.js"></script>
-    <script src="src/readMore.js"></script>
-    <script src="src/menu.js"></script>
-    <script src="src/generationText1.js"></script>
-    <script src="src/generationText2.js"></script>
-    <script src="src/slider.js"></script>
-    <script src="src/redirectWhatsapp.js"></script>
-    <script src="src/particles.js"></script>
-
 </body>
 </html>
