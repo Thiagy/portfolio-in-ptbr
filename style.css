@@ -386,169 +386,135 @@ section{
 
 }
 
-#div-flex-box-latest-projects{
-    
-    height: 450px;
+.project-carousel {
+    --slide-gap: clamp(16px, 3vw, 44px);
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: center;
+    gap: clamp(6px, 1.6vw, 24px);
+    max-width: 1220px;
     margin: 0 auto;
-    width: 85%;
-    position: relative;
-    overflow-x: hidden;
+    padding: 0 8px;
 }
 
-#scrollX_latest_projects{
+#project-slides {
+    --visible: 3;
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: calc((100% - (var(--visible) - 1) * var(--slide-gap)) / var(--visible));
+    gap: var(--slide-gap);
+    padding: 8px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: 8px;
+    scrollbar-width: none;
+}
 
+#project-slides::-webkit-scrollbar {
+    display: none;
+}
+
+.project-card {
+    scroll-snap-align: start;
+    min-width: 0;
     display: flex;
-    gap: 100px;
-    justify-content: center;  
-    padding: 20px 26px;
-    position: absolute; 
-    left: 0;
-    height: 100%;
-    transition: .6s;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+    text-decoration: none;
 }
 
-.arrow-ball{
-
-    position: absolute;
-    top: 50%;
-    border-radius: 50%;
-    background-color: #20242D;
-    backdrop-filter: blur(15px);
-    height: 38px;
-    width: 38px;
-    border: none;
-    box-shadow: 0 0 6px #01EEFE, 0 0 4px #fff;
-    cursor: pointer;
-    transition: .5s;
-    z-index: 999;
-}
-
-.arrow-ball:hover{
-
-    box-shadow: 0 0 12px #01EEFE;
-}
-
-#left-ball-arrow{
-
-    left: 10px;   
-}
-
-#right-ball-arrow{
-
-    right: 10px;
-}
-
-.arrow{
-    position: absolute;
-    height: 15px;
-    width: 15px;
-    top: 11px;
-    border-radius: 2px;
-}
-
-#left-arrow{
-    transform: rotate(-45deg);
-    left: 14px;
-    box-shadow: inset 2px 2px 2px #000;
-}
-
-#right-arrow{
-    transform: rotate(135deg);
-    right: 14px;
-    box-shadow: inset 2px 2px 2px #01EEFE;
-}
-
-.box-latest-projects{
-
-    height: 350px;
-    width: 300px;
-    box-shadow: 0 0 6px #01EEFE;
-    border-radius: 12px;
-    position: relative;
-    cursor: pointer;
-    
-}
-
-.div-project-image{
-
-    height: 100%;
+.project-cover {
     width: 100%;
+    aspect-ratio: 2 / 3;
+    position: relative;
+    overflow: hidden;
     border-radius: 12px;
+    box-shadow: 0 0 6px #01EEFE;
+    background: #10131a;
 }
 
-.div-project-image img{
-
+.project-cover img {
+    display: block;
     height: 100%;
     width: 100%;
     object-fit: cover;
-    object-position: center;
-    border-radius: 12px;
+    object-position: top;
 }
 
-.div-project-text{
+.project-cover img[src$="academia-smart.webp"] {
+    /* Enquadra o site entre as barras do Android presentes no print. */
+    object-position: center 15%;
+}
 
+.project-description {
     position: absolute;
-    top: 0;
-    height: 100%;
-    width: 100%;
-    z-index: 1;
-    padding: 10px;
-    overflow-y: auto;
-    background-color: rgba(0, 0, 0, .8);
-    backdrop-filter: blur(15px);
-    border-radius: 12px;
-    opacity: 0;
-    transition: 1s;
-}
-
-
-.div-project-text:hover{
-    opacity: 1;
-    box-shadow: 0 0 12px #fff, 0 0 20px #01EEFE;
-    transition: all 1s;
-}
-
-.div-project-text p, .div-project-text h4{
-    color: #fff;
-}
-
-/*=========Link Project=============*/
-.link-project{
-
-    position: absolute;
-    bottom: -50px;
-    border-radius: 16px;
-    animation: button_light 2s ease-in-out infinite;
-}
-
-@keyframes button_light{
-    0%, 100%{
-        box-shadow: 0 0 1px #fff, 0 0 3px #01EEFE;
-    }
-    50%{
-        box-shadow: 0 0 3px #fff, 0 0 5px #01EEFE;
-    }
-    
-    
-}
-
-
-.link-project button{
-
-    padding: 8px 16px;
-    border-radius: 16px;
-    border: none;
-    background-color: #01EEFE;
-    color: #20242D;
-    font-weight: bolder;
-    cursor: pointer;
-    transition: 1s;
-}
-
-.link-project button:hover{
-
-    box-shadow: 0 0 8px #01EEFE;
+    inset: auto 0 0;
+    padding: 36px 16px 16px;
     color: white;
+    background: linear-gradient(transparent, rgba(0, 0, 0, .92));
+    opacity: 0;
+}
+
+@media (hover: hover) {
+    .project-card:hover .project-description { opacity: 1; }
+}
+
+.project-card:focus-visible .project-description { opacity: 1; }
+
+.project-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 14px;
+    border-radius: 16px;
+    background: #01EEFE;
+    color: #20242D;
+    font-weight: bold;
+}
+
+.project-arrow {
+    display: grid;
+    place-items: center;
+    width: 38px;
+    height: 38px;
+    border: 2px solid currentColor;
+    border-radius: 50%;
+    color: #01EEFE;
+    background: #20242D;
+    box-shadow: 0 0 6px #01EEFE;
+    cursor: pointer;
+}
+
+.project-arrow::before {
+    content: "";
+    width: 10px;
+    height: 10px;
+    border-top: 2px solid;
+    border-right: 2px solid;
+    transform: translateX(-2px) rotate(45deg);
+}
+
+#previous-project::before { transform: translateX(2px) rotate(-135deg); }
+
+.project-arrow:disabled {
+    opacity: .4;
+    cursor: default;
+}
+
+.project-arrow:focus-visible, .project-card:focus-visible {
+    outline: 2px solid white;
+    outline-offset: 3px;
+}
+
+@media (max-width: 980px) {
+    #project-slides { --visible: 2; }
+}
+
+@media (max-width: 640px) {
+    #project-slides { --visible: 1; }
+    .project-carousel { max-width: 440px; }
+    .project-arrow { width: 32px; height: 32px; }
 }
 
 /*======= Education =======*/
@@ -706,62 +672,4 @@ footer{
     #about-me{
         width: 100%;
     }
-
-    .arrow-ball{
-
-        height: 34px;
-        width: 34px;   
-    }
-
-    .arrow{
-        
-        height: 12px;
-        width: 12px;
-        top: 11px;
-    }
-    
-    #left-arrow{
-        transform: rotate(-45deg);
-        left: 13px;
-        box-shadow: inset 2px 2px 2px #01EEFE;
-    }
-    
-    #right-arrow{
-        transform: rotate(135deg);
-        right: 13px;
-        box-shadow: inset 2px 2px 2px #000;
-    }
-}
-
-@media (max-width: 375px){
-
-    #div-flex-box-latest-projects{
-    
-        width: 94%;
-    }
-
-    #left-ball-arrow{
-
-        left: 5px;   
-    }
-    
-    #right-ball-arrow{
-    
-        right: 5px;
-    }
-    
-}
-
-@media (max-width: 330px){
-
-    #div-flex-box-latest-projects{
-    
-        width: 100%;
-    }
-    #scrollX_latest_projects{
-
-        padding: 20px 10px;
-    
-    }
-    
 }
