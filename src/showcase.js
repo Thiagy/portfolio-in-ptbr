@@ -201,10 +201,22 @@ function sequence(selector, gallery) {
 }
 const projects = sequence('.gallery', true);
 const processSteps = sequence('.process', false);
+const sections = [...document.querySelectorAll('#nav a, header .talk')].map(link => ({
+  link, section: $(link.hash)
+}));
+let selected;
 function update() {
-  const services = $('#servicos').getBoundingClientRect();
+  const marker = innerHeight * .42;
+  const active = sections.find(({section}) => {
+    const rect = section.getBoundingClientRect();
+    return rect.top <= marker && rect.bottom > marker;
+  });
+  if (active !== selected) {
+    selected?.link.removeAttribute('aria-current');
+    active?.link.setAttribute('aria-current', 'location');
+    selected = active;
+  }
   $('header').classList.toggle('compact',scrollY > 80);
-  $('header').classList.toggle('light',services.top < 55 && services.bottom > 55);
   projects();
   processSteps();
 }
@@ -221,7 +233,7 @@ function intro() {
   const w = canvas.width = innerWidth;
   const h = canvas.height = innerHeight;
   const metal = ctx.createLinearGradient(0,h*.42,0,h*.64);
-  ['#111','#fff','#444','#ddd','#fff','#111','#aaa','#222','#fff'].forEach((color,i) => metal.addColorStop(i/8,color));
+  ['#06121c','#ededed','#00abf0','#b1c2cd','#ededed','#081b29','#00abf0','#112e42','#ededed'].forEach((color,i) => metal.addColorStop(i/8,color));
   const drops = Array.from({length:550}, () => [Math.random()-.5,Math.random(),Math.random()*3]);
   const start = performance.now();
   function draw(now) {
