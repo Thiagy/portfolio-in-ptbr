@@ -29,8 +29,13 @@ function sequence(selector, gallery) {
   const track = scene.parentElement;
   const controls = scene.querySelectorAll('button');
   let current = -1;
+  let rotation = 0;
   function render(index) {
     if (index === current) return;
+    if (gallery && current !== -1) {
+      const delta = index - current;
+      rotation += delta === 4 ? -1 : delta === -4 ? 1 : delta;
+    }
     current = index;
     const slide = slides[index];
     const [title, description] = gallery ? [slide.getAttribute("aria-label"), slide.dataset.info] : steps[index];
@@ -41,6 +46,7 @@ function sequence(selector, gallery) {
     if (gallery) {
       slides.forEach((item, i) => {
         const pos = (i - index + 7) % 5 - 2;
+        item.style.setProperty('--angle', ((i > 2 ? i - 5 : i) - rotation) * 72 + 'deg');
         item.dataset.pos = pos;
         item.inert = Math.abs(pos) > 1;
         item.tabIndex = pos ? -1 : 0;
