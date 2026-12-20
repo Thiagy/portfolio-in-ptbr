@@ -255,3 +255,10 @@ header{width:93%}
 @media(min-width:761px){
   .gallery .copy h3{font-size:min(2.45vw,4.5vh);max-width:24vw}
 }
+
+.gallery{touch-action:pan-y pinch-zoom}
+.gallery .stage{pointer-events:auto;cursor:grab;user-select:none;-webkit-user-select:none}
+.gallery .stage img{-webkit-user-drag:none}
+.gallery.settling .slide{transition-duration:.32s}
+.gallery.dragging .slide{transition:none}
+.gallery.dragging .stage,.gallery.dragging .slide{cursor:grabbing}

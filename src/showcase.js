@@ -57,10 +57,10 @@ function autoplay(scene, advance) {
   document.addEventListener('visibilitychange', schedule);
   scene.addEventListener('focusin', schedule);
   scene.addEventListener('focusout', () => queueMicrotask(schedule));
-  scene.addEventListener('pointerdown', () => { touching = true; schedule(); });
+  scene.addEventListener('pointerdown', e => { if (e.isPrimary) { touching = true; schedule(); } });
   for (const type of ['pointerup', 'pointercancel']) {
-    window.addEventListener(type, () => {
-      if (touching) { touching = false; schedule(); }
+    window.addEventListener(type, e => {
+      if (e.isPrimary && touching) { touching = false; schedule(); }
     });
   }
   new IntersectionObserver(([entry]) => {
@@ -70,6 +70,67 @@ function autoplay(scene, advance) {
   return schedule;
 }
 
+// A rotação começa no ângulo visível, inclusive durante uma transição automática.
+function bindOrbitDrag(scene, moveBy) {
+  const stage = scene.querySelector('.stage');
+  let gesture = null;
+  let suppressClick = false;
+  let settleTimer;
+
+  scene.addEventListener('dragstart', event => event.preventDefault());
+  scene.addEventListener('pointerdown', event => {
+    if (!event.isPrimary || event.button !== 0 || event.target.closest('button')) return;
+    suppressClick = false;
+    gesture = {
+      id: event.pointerId, x: event.clientX, y: event.clientY,
+      step: Math.min(360, stage.clientWidth * .4)
+    };
+  });
+
+  scene.addEventListener('pointermove', event => {
+    if (!gesture || gesture.id !== event.pointerId) return;
+    const dx = event.clientX - gesture.x;
+    const dy = event.clientY - gesture.y;
+    if (!gesture.angles) {
+      if (Math.max(Math.abs(dx), Math.abs(dy)) < 6) return;
+      if (Math.abs(dy) >= Math.abs(dx)) {
+        gesture = null;
+        return;
+      }
+      suppressClick = true;
+      scene.setPointerCapture(event.pointerId);
+      gesture.angles = slides.map(item => parseFloat(getComputedStyle(item).getPropertyValue('--angle')));
+      scene.classList.add('dragging');
+    }
+    const offset = Math.max(-1, Math.min(1, dx / gesture.step)) * 72;
+    slides.forEach((item, i) => item.style.setProperty('--angle', gesture.angles[i] + offset + 'deg'));
+  });
+
+  function finish(event) {
+    if (event.type === 'lostpointercapture' && event.target !== scene) return;
+    if (!gesture || gesture.id !== event.pointerId) return;
+    const {x, step, angles} = gesture;
+    gesture = null;
+    if (!angles) return;
+    const dx = event.clientX - x;
+    const commit = event.type === 'pointerup' && Math.abs(dx) >= Math.min(30, step * .17);
+    scene.classList.remove('dragging');
+    scene.classList.add('settling');
+    clearTimeout(settleTimer);
+    settleTimer = setTimeout(() => scene.classList.remove('settling'), 350);
+    moveBy(commit ? -Math.sign(dx) : 0);
+  }
+  for (const type of ['pointerup', 'pointercancel', 'lostpointercapture']) {
+    scene.addEventListener(type, finish);
+  }
+  scene.addEventListener('click', event => {
+    if (!suppressClick || event.detail === 0) return;
+    suppressClick = false;
+    event.preventDefault();
+    event.stopImmediatePropagation();
+  }, true);
+}
+
 function sequence(selector, gallery) {
   const scene = $(selector);
   const track = scene.parentElement;
@@ -77,7 +138,7 @@ function sequence(selector, gallery) {
   let current = -1;
   let rotation = 0;
   function render(index) {
-    if (index === current) return;
+    if (index === current && !gallery) return;
     if (gallery && current !== -1) {
       const delta = index - current;
       rotation += delta === 4 ? -1 : delta === -4 ? 1 : delta;
@@ -120,13 +181,17 @@ function sequence(selector, gallery) {
   if (gallery) slides.forEach((item,i) => item.onclick = e => {
     if (i !== current) { e.preventDefault(); go(i); }
   });
-  let start;
-  scene.addEventListener('touchstart', e => start = e.touches[0], {passive:true});
-  scene.addEventListener('touchend', e => {
-    if (!start) return;
-    const dx = e.changedTouches[0].clientX - start.clientX;
-    if (Math.abs(dx) > Math.max(45, Math.abs(e.changedTouches[0].clientY))) go(current + (dx < 0 ? 1 : -1));
-  });
+  if (gallery) {
+    bindOrbitDrag(scene, delta => go(current + delta));
+  } else {
+    let start;
+    scene.addEventListener('touchstart', e => start = e.touches[0], {passive:true});
+    scene.addEventListener('touchend', e => {
+      if (!start) return;
+      const dx = e.changedTouches[0].clientX - start.clientX;
+      if (Math.abs(dx) > Math.max(45, Math.abs(e.changedTouches[0].clientY))) go(current + (dx < 0 ? 1 : -1));
+    });
+  }
   render(0);
   return () => {
     if (!pinned()) return;
