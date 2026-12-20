@@ -58,7 +58,7 @@ p{color:#cccdd0;margin:1em 0 1.55em;max-width:34em}
   initial-value: 0deg;
 }
 .stage{
-  --cx:62%; --cy:47%; --rx:27%; --ry:14%;
+  --cx:62%; --cy:49%; --rx:26%; --ry:14%;
   position:absolute;inset:0;pointer-events:none;isolation:isolate;
 }
 .stage>img{z-index:2;left:var(--cx);top:16%;height:88%;mask-image:linear-gradient(black 70%,transparent 95%)}
@@ -67,7 +67,7 @@ p{color:#cccdd0;margin:1em 0 1.55em;max-width:34em}
   content:"";position:absolute;left:var(--cx);top:var(--cy);
   width:calc(2 * var(--rx));height:calc(2 * var(--ry));
   transform:translate(-50%,-50%);border-radius:50%;border:1px solid #ffffff38;
-  clip-path:inset(0 0 50%);z-index:0;
+  clip-path:inset(0 0 50%);z-index:-5;
 }
 .stage::after{clip-path:inset(50% 0 0);z-index:3}
 .slide{
@@ -175,10 +175,10 @@ h2{font-size:12vw}
 .controls{pointer-events:auto;position:absolute;right:0;bottom:88px}
 .gallery .copy p,.process .copy p{max-width:100%;width:95%}
 .gallery .copy>p{margin-bottom:0}
-.stage{--cx:50%;--cy:41%;--rx:40%;--ry:20%;top:calc(168px + 29vw);height:82vw}
+.stage{--cx:50%;--cy:43%;--rx:35%;--ry:21%;top:calc(168px + 29vw);height:82vw}
 .stage>img{height:100%;top:0;left:50%}
-.slide{width:45%;border-radius:10px;box-shadow:0 6px 16px #0007}
-.slide div{font-size:2vw}
+.slide{width:42%;border-radius:10px;box-shadow:0 6px 16px #0007}
+.slide div{font-size:1.88vw}
 .count{margin:85vw 0 20px}
 .count b,.process .count b{font-size:42px}
 .count i{width:26vw}
