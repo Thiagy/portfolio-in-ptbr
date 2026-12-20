@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="pt-BR">
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<title>Comparação de telas do portfólio</title>
+<style>
+body{margin:0;background:#383838;display:flex;gap:8px;color:white;font:14px system-ui}
+iframe{border:0;transform-origin:top left;display:block}
+</style>
+<script type="module">
+for (const [width,height,scale] of [[360,800,.84],[390,844,.8],[1440,810,.46]]) {
+ const column = document.createElement('div')
+ column.style.width = width*scale+'px'
+ column.textContent = width+' × '+height
+ const frame = document.createElement('iframe')
+ frame.title = column.textContent
+ frame.width = width
+ frame.height = height
+ frame.style.transform = 'scale('+scale+')'
+ frame.src = '../index.html#main-content'
+ column.append(frame)
+ document.body.append(column)
+}
+</script>
+<body></body></html>
