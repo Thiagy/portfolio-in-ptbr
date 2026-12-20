@@ -87,7 +87,8 @@ p{color:var(--text);margin:1em 0 1.55em;max-width:34em}
 .stage::after{clip-path:inset(50% 0 0);z-index:3}
 .slide{
   --depth:cos(var(--angle));--offset:sin(var(--angle));
-  display:flex;align-items:center;position:absolute;width:22%;aspect-ratio:1.58;
+  display:flex;align-items:center;position:absolute;--card-width:22%;--card-ratio:1.58;
+  width:var(--card-width);aspect-ratio:var(--card-ratio);
   left:calc(var(--cx) + var(--rx) * var(--offset));
   top:calc(var(--cy) + var(--ry) * var(--depth));
   z-index:calc(2 + 5 * var(--depth));
@@ -106,8 +107,12 @@ p{color:var(--text);margin:1em 0 1.55em;max-width:34em}
 .slide span{color:var(--accent);font-size:.8em;display:inline-block;margin-top:2em}
 .slide small,.gallery .desc{color:var(--muted)}
 .slide small{font-size:.57em}
-.slide.s1{padding:0;container-type:inline-size;cursor:pointer}
-.s1 video{width:100%;height:100%;object-fit:cover;pointer-events:none}
+.slide.s1{
+  width:calc(var(--card-width) * 1.2);
+  aspect-ratio:calc(var(--card-ratio) * 1.2 / 1.3);
+  padding:0;container-type:inline-size;cursor:pointer;align-items:flex-start
+}
+.s1 video{width:100%;height:auto;aspect-ratio:16/9;pointer-events:none}
 .s1 footer{position:absolute;inset:auto 0 0;padding:12% 5% 4%;display:grid;grid-template-columns:1fr 1fr;gap:2.5cqw;background:linear-gradient(transparent,#06121cf5 42%,#06121c)}
 .s1 strong{grid-column:1/-1;font-size:7cqw;color:white}
 .s1 a{display:flex;align-items:center;justify-content:center;gap:1.5cqw;min-height:max(25px,13cqw);border-radius:2cqw;font-size:max(9px,4.9cqw);font-weight:700;background:#15354a;color:white}
@@ -199,7 +204,8 @@ h2{font-size:12vw}
 .gallery .copy>p{margin-bottom:0}
 .stage{--cx:50%;--cy:43%;--rx:35%;--ry:21%;top:calc(168px + 29vw);height:82vw}
 .stage>img{height:100%;top:0;left:50%}
-.slide{width:42%;border-radius:10px;box-shadow:0 6px 16px #0007}
+.slide.s1{--rx:30%}
+.slide{--card-width:42%;border-radius:10px;box-shadow:0 6px 16px #0007}
 .slide div{font-size:1.88vw}
 .count{margin:85vw 0 20px}
 .count b,.process .count b{font-size:42px}
