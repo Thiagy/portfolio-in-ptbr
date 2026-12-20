@@ -275,3 +275,6 @@ header{width:93%}
 .gallery.settling .slide{transition-duration:.32s}
 .gallery.dragging .slide{transition:none}
 .gallery.dragging .stage,.gallery.dragging .slide{cursor:grabbing}
+
+/* Nitidez de exibição sem alterar a geometria ou a transparência do arquivo. */
+.portrait{filter:url("#nitidez-retrato")}
