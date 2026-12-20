@@ -24,7 +24,8 @@ nav,.actions,.controls{display:flex;align-items:center;gap:2em}
 .pill:hover{color:#000;transform:translateY(-3px);box-shadow:0 4px 25px #fff3}
 .scene{height:100svh;min-height:620px;position:relative;padding:0 var(--pad);overflow:clip;display:flex;align-items:center}
 .hero,footer,.gallery{background:radial-gradient(ellipse 33% 61% at 61% 50%,#3e4043,transparent)}
-.portrait,.stage>img{position:absolute;height:108%;left:62%;top:14%;transform:translateX(-50%);mask-image:linear-gradient(black 60%,transparent 81%);filter:saturate(.74) brightness(.9)}
+.portrait,.stage>img{position:absolute;height:108%;left:62%;top:14%;transform:translateX(-50%);mask-image:linear-gradient(black 60%,transparent 81%)}
+.stage>img{filter:saturate(.74) brightness(.9)}
 .copy{position:relative;width:40%;z-index:2}
 .hero .copy{margin-bottom:15vh}
 small{display:block;letter-spacing:.23em;font-size:.69em;text-transform:uppercase;color:#bdbdc1;margin-bottom:1em}
