@@ -27,6 +27,9 @@ const slides = [...document.querySelectorAll('.slide')];
 function autoplay(scene, advance) {
   const toggle = scene.querySelector('#autoplay');
   const live = scene.querySelector('[aria-live]');
+  const preview = scene.querySelector('.slide video');
+  const videoCard = preview.closest('.slide');
+  let blocked = false;
   let visible = false;
   let paused = !motion.matches;
   let touching = false;
@@ -34,13 +37,37 @@ function autoplay(scene, advance) {
 
   function schedule() {
     clearTimeout(timer);
-    const running = visible && !paused && !document.hidden && !touching &&
-      !scene.querySelector('.slide:focus-visible');
+    const front = videoCard.dataset.pos === '0';
+    const active = visible && !document.hidden;
+    const running = active && !paused && !touching &&
+      !scene.querySelector('.slide:focus-visible, .slide :focus-visible');
     live.setAttribute('aria-live', running ? 'off' : 'polite');
-    if (running) timer = setTimeout(() => {
+
+    if (!front || !active || !motion.matches) {
+      blocked = false;
+      preview.pause();
+      if (!front && preview.currentTime) preview.currentTime = 0;
+    } else if (!blocked && preview.paused && !preview.ended && !preview.error) {
+      preview.play().catch(error => {
+        if (error.name === 'AbortError') return;
+        blocked = true;
+        schedule();
+      });
+    }
+    if (running) {
+      // Give slow connections a limit without cutting a normal preview short.
+      queueNext(front && !blocked && motion.matches && !preview.error ? (preview.ended ? 800 : 35000) : 2800);
+    }
+  }
+
+  preview.addEventListener('ended', schedule);
+  preview.addEventListener('error', schedule);
+  function queueNext(delay) {
+    clearTimeout(timer);
+    timer = setTimeout(() => {
       advance();
       schedule();
-    }, 2800);
+    }, delay);
   }
 
   function setPaused(value) {
@@ -156,7 +183,8 @@ function sequence(selector, gallery) {
         item.style.setProperty('--angle', ((i > 2 ? i - 5 : i) - rotation) * 72 + 'deg');
         item.dataset.pos = pos;
         item.inert = Math.abs(pos) > 1;
-        item.tabIndex = pos ? -1 : 0;
+        item.tabIndex = !pos && item.matches('a') ? 0 : -1;
+        item.querySelectorAll('a').forEach(link => link.tabIndex = pos ? -1 : 0);
       });
     } else {
       scene.querySelectorAll('.window>div').forEach((el,i) => el.hidden = i !== index);
@@ -166,17 +194,17 @@ function sequence(selector, gallery) {
   const distance = () => track.offsetHeight - scene.offsetHeight;
   const restart = gallery ? autoplay(scene, () => render((current + 1) % slides.length)) : null;
   function go(index) {
-    restart?.();
     index = (index + 5) % 5;
     if (pinned()) scrollTo(0, scrollY + track.getBoundingClientRect().top + distance() * index / 4);
     render(index);
+    restart?.();
   }
   controls.forEach((button,i) => button.onclick = () => go(current + (i ? 1 : -1)));
   scene.onkeydown = e => {
     if (!['ArrowRight','ArrowLeft'].includes(e.key)) return;
     e.preventDefault();
     go(current + (e.key === 'ArrowRight' ? 1 : -1));
-    if (gallery && e.target.matches('.slide')) slides[current].focus({preventScroll:true});
+    if (gallery && e.target.closest('.slide')) (slides[current].querySelector('a') || slides[current]).focus({preventScroll:true});
   };
   if (gallery) slides.forEach((item,i) => item.onclick = e => {
     if (i !== current) { e.preventDefault(); go(i); }

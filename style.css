@@ -106,6 +106,14 @@ p{color:var(--text);margin:1em 0 1.55em;max-width:34em}
 .slide span{color:var(--accent);font-size:.8em;display:inline-block;margin-top:2em}
 .slide small,.gallery .desc{color:var(--muted)}
 .slide small{font-size:.57em}
+.slide.s1{padding:0;container-type:inline-size;cursor:pointer}
+.s1 video{width:100%;height:100%;object-fit:cover;pointer-events:none}
+.s1 footer{position:absolute;inset:auto 0 0;padding:12% 5% 4%;display:grid;grid-template-columns:1fr 1fr;gap:2.5cqw;background:linear-gradient(transparent,#06121cf5 42%,#06121c)}
+.s1 strong{grid-column:1/-1;font-size:7cqw;color:white}
+.s1 a{display:flex;align-items:center;justify-content:center;gap:1.5cqw;min-height:max(25px,13cqw);border-radius:2cqw;font-size:max(9px,4.9cqw);font-weight:700;background:#15354a;color:white}
+.s1 a:last-child{background:var(--accent);color:var(--home)}
+.s1 a:is(:hover,:focus-visible){outline:2px solid white;outline-offset:1px}
+.s1:not([data-pos="0"]) a{pointer-events:none}
 .wrap{padding:13vh var(--pad);scroll-margin:6vh}
 .bio,.grid{display:grid;grid-template-columns:1fr 1fr;gap:4vw}
 .bio h2,#servicos h2,#duvidas h2,.process h2{font-size:min(4.8vw,8vh)}
