@@ -24,10 +24,56 @@ const steps = [
 ];
 
 const slides = [...document.querySelectorAll('.slide')];
+function autoplay(scene, advance) {
+  const toggle = scene.querySelector('#autoplay');
+  const live = scene.querySelector('[aria-live]');
+  let visible = false;
+  let paused = !motion.matches;
+  let touching = false;
+  let timer;
+
+  function schedule() {
+    clearTimeout(timer);
+    const running = visible && !paused && !document.hidden && !touching &&
+      !scene.querySelector('.slide:focus-visible');
+    live.setAttribute('aria-live', running ? 'off' : 'polite');
+    if (running) timer = setTimeout(() => {
+      advance();
+      schedule();
+    }, 2800);
+  }
+
+  function setPaused(value) {
+    paused = value;
+    toggle.textContent = paused ? '▶' : 'Ⅱ';
+    toggle.setAttribute('aria-label', paused ? 'Retomar rotação' : 'Pausar rotação');
+    schedule();
+  }
+
+  toggle.hidden = false;
+  toggle.onclick = () => setPaused(!paused);
+  setPaused(paused);
+  motion.addEventListener('change', () => setPaused(!motion.matches));
+  document.addEventListener('visibilitychange', schedule);
+  scene.addEventListener('focusin', schedule);
+  scene.addEventListener('focusout', () => queueMicrotask(schedule));
+  scene.addEventListener('pointerdown', () => { touching = true; schedule(); });
+  for (const type of ['pointerup', 'pointercancel']) {
+    window.addEventListener(type, () => {
+      if (touching) { touching = false; schedule(); }
+    });
+  }
+  new IntersectionObserver(([entry]) => {
+    visible = entry.intersectionRatio >= .35;
+    schedule();
+  }, {threshold: .35}).observe(scene.querySelector('.stage'));
+  return schedule;
+}
+
 function sequence(selector, gallery) {
   const scene = $(selector);
   const track = scene.parentElement;
-  const controls = scene.querySelectorAll('button');
+  const controls = scene.querySelectorAll('button:not(#autoplay)');
   let current = -1;
   let rotation = 0;
   function render(index) {
@@ -55,9 +101,11 @@ function sequence(selector, gallery) {
       scene.querySelectorAll('.window>div').forEach((el,i) => el.hidden = i !== index);
     }
   }
-  const pinned = () => wide.matches && motion.matches && innerHeight >= 650;
+  const pinned = () => !gallery && wide.matches && motion.matches && innerHeight >= 650;
   const distance = () => track.offsetHeight - scene.offsetHeight;
+  const restart = gallery ? autoplay(scene, () => render((current + 1) % slides.length)) : null;
   function go(index) {
+    restart?.();
     index = (index + 5) % 5;
     if (pinned()) scrollTo(0, scrollY + track.getBoundingClientRect().top + distance() * index / 4);
     render(index);
