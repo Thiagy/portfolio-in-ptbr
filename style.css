@@ -117,12 +117,12 @@ p{color:var(--text);margin:1em 0 1.55em;max-width:34em}
 .slide .card-action:last-child{background:var(--accent);color:var(--home)}
 .slide small,.gallery .desc{color:var(--muted)}
 .slide small{font-size:.57em}
-.slide.s1{padding:0;cursor:pointer;align-items:flex-start}
-.s1 video{width:100%;height:auto;aspect-ratio:16/9;pointer-events:none}
-.s1 footer{position:absolute;inset:auto 0 0;padding:12% 5% 4%;display:grid;grid-template-columns:1fr 1fr;gap:2.5cqw;background:linear-gradient(transparent,#06121cf5 42%,#06121c)}
-.s1 strong{grid-column:1/-1;font-size:7cqw;color:white}
+.slide:has(video){padding:0;cursor:pointer;align-items:flex-start}
+.slide > video{width:100%;height:auto;aspect-ratio:16/9;pointer-events:none}
+.slide > footer{position:absolute;inset:auto 0 0;padding:12% 5% 4%;display:grid;grid-template-columns:1fr 1fr;gap:2.5cqw;background:linear-gradient(transparent,#06121cf5 42%,#06121c)}
+.slide footer strong{grid-column:1/-1;font-size:7cqw;color:white}
 a.slide:is(:hover,:focus-visible) .card-action,.slide a:is(:hover,:focus-visible){outline:2px solid white;outline-offset:1px}
-.s1:not([data-pos="0"]) a{pointer-events:none}
+.slide:has(video):not([data-pos="0"]) a{pointer-events:none}
 .wrap{padding:13vh var(--pad);scroll-margin:6vh}
 .bio,.grid{display:grid;grid-template-columns:1fr 1fr;gap:4vw}
 .bio h2,#servicos h2,#duvidas h2,.process h2{font-size:min(4.8vw,8vh)}

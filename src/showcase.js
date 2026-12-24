@@ -27,9 +27,8 @@ const slides = [...document.querySelectorAll('.slide')];
 function autoplay(scene, advance) {
   const toggle = scene.querySelector('#autoplay');
   const live = scene.querySelector('[aria-live]');
-  const preview = scene.querySelector('.slide video');
-  const videoCard = preview.closest('.slide');
-  let blocked = false;
+  const previews = [...scene.querySelectorAll('.slide video')];
+  const blocked = new WeakSet();
   let visible = false;
   let paused = !motion.matches;
   let touching = false;
@@ -37,31 +36,37 @@ function autoplay(scene, advance) {
 
   function schedule() {
     clearTimeout(timer);
-    const front = videoCard.dataset.pos === '0';
+    const preview = previews.find(video => video.closest('.slide').dataset.pos === '0');
     const active = visible && !document.hidden;
     const running = active && !paused && !touching &&
       !scene.querySelector('.slide:focus-visible, .slide :focus-visible');
     live.setAttribute('aria-live', running ? 'off' : 'polite');
 
-    if (!front || !active || !motion.matches) {
-      blocked = false;
-      preview.pause();
-      if (!front && preview.currentTime) preview.currentTime = 0;
-    } else if (!blocked && preview.paused && !preview.ended && !preview.error) {
-      preview.play().catch(error => {
-        if (error.name === 'AbortError') return;
-        blocked = true;
-        schedule();
-      });
+    for (const video of previews) {
+      if (video !== preview || !running || !motion.matches) {
+        video.pause();
+        if (video !== preview) {
+          blocked.delete(video);
+          if (video.currentTime) video.currentTime = 0;
+        }
+      } else if (!blocked.has(video) && video.paused && !video.ended && !video.error) {
+        video.play().catch(error => {
+          if (error.name === 'AbortError') return;
+          blocked.add(video);
+          schedule();
+        });
+      }
     }
     if (running) {
       // Give slow connections a limit without cutting a normal preview short.
-      queueNext(front && !blocked && motion.matches && !preview.error ? (preview.ended ? 800 : 35000) : 2800);
+      queueNext(preview && !blocked.has(preview) && motion.matches && !preview.error ? (preview.ended ? 800 : 35000) : 2800);
     }
   }
 
-  preview.addEventListener('ended', schedule);
-  preview.addEventListener('error', schedule);
+  for (const video of previews) {
+    video.addEventListener('ended', schedule);
+    video.addEventListener('error', schedule);
+  }
   function queueNext(delay) {
     clearTimeout(timer);
     timer = setTimeout(() => {
