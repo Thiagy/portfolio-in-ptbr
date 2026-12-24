@@ -24,6 +24,12 @@ const steps = [
 ];
 
 const slides = [...document.querySelectorAll('.slide')];
+const orbitStep = 360 / slides.length;
+const wrapIndex = (index, total) => ((index % total) + total) % total;
+const orbitOffset = (index, current) => {
+  const distance = wrapIndex(index - current, slides.length);
+  return distance > slides.length / 2 ? distance - slides.length : distance;
+};
 function autoplay(scene, advance) {
   const toggle = scene.querySelector('#autoplay');
   const live = scene.querySelector('[aria-live]');
@@ -134,7 +140,7 @@ function bindOrbitDrag(scene, moveBy) {
       gesture.angles = slides.map(item => parseFloat(getComputedStyle(item).getPropertyValue('--angle')));
       scene.classList.add('dragging');
     }
-    const offset = Math.max(-1, Math.min(1, dx / gesture.step)) * 72;
+    const offset = Math.max(-1, Math.min(1, dx / gesture.step)) * orbitStep;
     slides.forEach((item, i) => item.style.setProperty('--angle', gesture.angles[i] + offset + 'deg'));
   });
 
@@ -169,23 +175,24 @@ function sequence(selector, gallery) {
   const controls = scene.querySelectorAll('button:not(#autoplay)');
   let current = -1;
   let rotation = 0;
+  const total = gallery ? slides.length : steps.length;
+  if (gallery) scene.querySelector('.total').textContent = String(total).padStart(2, '0');
   function render(index) {
     if (index === current && !gallery) return;
     if (gallery && current !== -1) {
-      const delta = index - current;
-      rotation += delta === 4 ? -1 : delta === -4 ? 1 : delta;
+      rotation += orbitOffset(index, current);
     }
     current = index;
     const slide = slides[index];
     const [title, description] = gallery ? [slide.getAttribute("aria-label"), slide.dataset.info] : steps[index];
     scene.querySelector('h3').textContent = title;
     scene.querySelector('.desc').textContent = description;
-    scene.querySelector('.count b').textContent = '0' + (index + 1);
-    scene.style.setProperty('--progress', (index + 1) * 20 + '%');
+    scene.querySelector('.count b').textContent = String(index + 1).padStart(2, '0');
+    scene.style.setProperty('--progress', (index + 1) * 100 / total + '%');
     if (gallery) {
       slides.forEach((item, i) => {
-        const pos = (i - index + 7) % 5 - 2;
-        item.style.setProperty('--angle', ((i > 2 ? i - 5 : i) - rotation) * 72 + 'deg');
+        const pos = orbitOffset(i, index);
+        item.style.setProperty('--angle', (orbitOffset(i, 0) - rotation) * orbitStep + 'deg');
         item.dataset.pos = pos;
         item.inert = Math.abs(pos) > 1;
         item.tabIndex = !pos && item.matches('a') ? 0 : -1;
@@ -197,9 +204,9 @@ function sequence(selector, gallery) {
   }
   const pinned = () => !gallery && wide.matches && motion.matches && innerHeight >= 650;
   const distance = () => track.offsetHeight - scene.offsetHeight;
-  const restart = gallery ? autoplay(scene, () => render((current + 1) % slides.length)) : null;
+  const restart = gallery ? autoplay(scene, () => render(wrapIndex(current + 1, total))) : null;
   function go(index) {
-    index = (index + 5) % 5;
+    index = wrapIndex(index, total);
     if (pinned()) scrollTo(0, scrollY + track.getBoundingClientRect().top + distance() * index / 4);
     render(index);
     restart?.();

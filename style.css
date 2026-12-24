@@ -101,8 +101,8 @@ p{color:var(--text);margin:1em 0 1.55em;max-width:34em}
   pointer-events:auto;
 }
 .slide[data-pos="0"]:hover{box-shadow:0 15px 40px #000a,0 0 0 1px var(--accent)}
-.slide[data-pos="2"],.slide[data-pos="-2"]{pointer-events:none}
-.s0{--angle:0deg}.s1{--angle:72deg}.s2{--angle:144deg}.s3{--angle:-144deg}.s4{--angle:-72deg}
+.slide[inert]{pointer-events:none}
+.s0{--angle:0deg}.s1{--angle:45deg}
 .slide img{width:48%;height:100%;object-fit:cover;object-position:top}
 .slide div{padding:5%;width:52%;font-size:1vw}
 .slide strong{font-size:1.9em;display:block;line-height:1.15}
@@ -296,3 +296,8 @@ header{width:93%}
 
 /* Nitidez de exibição sem alterar a geometria ou a transparência do arquivo. */
 .portrait,.stage>img{filter:url("#nitidez-retrato")}
+
+/* Keep all eight positions visible without crowding the foreground actions. */
+.slide[inert]{opacity:.72}
+.slide[data-pos="4"],.slide[data-pos="-4"]{opacity:.42}
+@media(max-width:760px){.slide[inert]{opacity:.5}.slide[data-pos="4"],.slide[data-pos="-4"]{opacity:.25}}
