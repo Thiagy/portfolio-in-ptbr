@@ -118,10 +118,7 @@ p{color:var(--text);margin:1em 0 1.55em;max-width:34em}
 .slide small{font-size:.57em}
 .slide:has(video){padding:0;cursor:pointer;align-items:flex-start}
 .slide > video{width:100%;height:auto;aspect-ratio:16/9;pointer-events:none}
-.slide > footer{position:absolute;inset:auto 0 0;padding:12% 5% 4%;display:grid;grid-template-columns:1fr 1fr;gap:2.5cqw;background:linear-gradient(transparent,#06121cf5 42%,#06121c)}
-.slide footer strong{grid-column:1/-1;font-size:7cqw;color:white}
 a.slide:is(:hover,:focus-visible) .card-action,.slide a:is(:hover,:focus-visible){outline:2px solid white;outline-offset:1px}
-.slide:has(video):not([data-pos="0"]) a{pointer-events:none}
 .wrap{padding:13vh var(--pad);scroll-margin:6vh}
 .bio,.grid{display:grid;grid-template-columns:1fr 1fr;gap:4vw}
 .bio h2,#servicos h2,#duvidas h2,.process h2{font-size:min(4.8vw,8vh)}
@@ -313,3 +310,19 @@ footer.scene{padding-top:120px}
       scale(max(.45,calc(.54 + .46 * var(--depth))));
   }
 }
+
+/* A capa fica na órbita; título e ações do projeto ativo ficam abaixo dela. */
+.gallery .slide:has(video){aspect-ratio:16/9}
+.gallery .slide > video{display:block;height:100%;object-fit:cover}
+.gallery .project-details{position:relative;z-index:5;width:min(340px,calc(100% - 32px));margin:0 auto 8px;text-align:center}
+.gallery .project-links:not([hidden]){display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.gallery .project-links strong{grid-column:1/-1;font-size:clamp(17px,2vw,24px);line-height:1.2;color:white}
+.gallery .project-links .card-action{
+  display:flex;align-items:center;justify-content:center;gap:6px;
+  min-height:44px;padding:0 12px;border-radius:999px;
+  font-size:clamp(13px,1.1vw,16px);font-weight:700;white-space:nowrap;
+  background:#15354a;color:white;
+}
+.gallery .project-links .card-action:last-child{background:var(--accent);color:var(--home)}
+.gallery .project-links .card-action:is(:hover,:focus-visible){outline:2px solid white;outline-offset:2px}
+.gallery .project-links .card-action svg{flex:none}

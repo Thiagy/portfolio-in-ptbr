@@ -45,7 +45,7 @@ function autoplay(scene, advance) {
     const preview = previews.find(video => video.closest('.slide').dataset.pos === '0');
     const active = visible && !document.hidden;
     const running = active && !paused && !touching &&
-      !scene.querySelector('.slide:focus-visible, .slide :focus-visible');
+      !scene.querySelector('.slide:focus-visible, .slide :focus-visible, .project-details :focus-visible');
     live.setAttribute('aria-live', running ? 'off' : 'polite');
 
     for (const video of previews) {
@@ -119,6 +119,7 @@ function bindOrbitDrag(scene, moveBy) {
   scene.addEventListener('pointerdown', event => {
     if (!event.isPrimary || event.button !== 0 || event.target.closest('button')) return;
     suppressClick = false;
+    if (!stage.contains(event.target)) return;
     gesture = {
       id: event.pointerId, x: event.clientX, y: event.clientY,
       step: Math.min(360, stage.clientWidth * .4)
@@ -173,6 +174,7 @@ function sequence(selector, gallery) {
   const scene = $(selector);
   const track = scene.parentElement;
   const controls = scene.querySelectorAll('button:not(#autoplay)');
+  const panels = [...scene.querySelectorAll('.project-links')];
   let current = -1;
   let rotation = 0;
   const total = gallery ? slides.length : steps.length;
@@ -184,6 +186,7 @@ function sequence(selector, gallery) {
     current = index;
     if (gallery) {
       scene.querySelector('.gallery-status').textContent = slides[index].getAttribute('aria-label');
+      panels.forEach((panel, i) => { panel.hidden = i !== index; });
       slides.forEach((item, i) => {
         const pos = orbitOffset(i, index);
         item.style.setProperty('--angle', (orbitOffset(i, 0) - rotation) * orbitStep + 'deg');
@@ -215,7 +218,10 @@ function sequence(selector, gallery) {
     if (!['ArrowRight','ArrowLeft'].includes(e.key)) return;
     e.preventDefault();
     go(current + (e.key === 'ArrowRight' ? 1 : -1));
-    if (gallery && e.target.closest('.slide')) (slides[current].querySelector('a') || slides[current]).focus({preventScroll:true});
+    if (gallery && e.target.closest('.project-details, .slide')) {
+      const linkIndex = [...e.target.closest('.project-links')?.querySelectorAll('a') || []].indexOf(e.target);
+      panels[current]?.querySelectorAll('a')[Math.max(0, linkIndex)]?.focus({preventScroll:true});
+    }
   };
   if (gallery) slides.forEach((item,i) => item.onclick = e => {
     if (i !== current) { e.preventDefault(); go(i); }
