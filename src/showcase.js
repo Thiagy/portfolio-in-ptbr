@@ -176,20 +176,14 @@ function sequence(selector, gallery) {
   let current = -1;
   let rotation = 0;
   const total = gallery ? slides.length : steps.length;
-  if (gallery) scene.querySelector('.total').textContent = String(total).padStart(2, '0');
   function render(index) {
     if (index === current && !gallery) return;
     if (gallery && current !== -1) {
       rotation += orbitOffset(index, current);
     }
     current = index;
-    const slide = slides[index];
-    const [title, description] = gallery ? [slide.getAttribute("aria-label"), slide.dataset.info] : steps[index];
-    scene.querySelector('h3').textContent = title;
-    scene.querySelector('.desc').textContent = description;
-    scene.querySelector('.count b').textContent = String(index + 1).padStart(2, '0');
-    scene.style.setProperty('--progress', (index + 1) * 100 / total + '%');
     if (gallery) {
+      scene.querySelector('.gallery-status').textContent = slides[index].getAttribute('aria-label');
       slides.forEach((item, i) => {
         const pos = orbitOffset(i, index);
         item.style.setProperty('--angle', (orbitOffset(i, 0) - rotation) * orbitStep + 'deg');
@@ -199,6 +193,11 @@ function sequence(selector, gallery) {
         item.querySelectorAll('a').forEach(link => link.tabIndex = pos ? -1 : 0);
       });
     } else {
+      const [title, description] = steps[index];
+      scene.querySelector('h3').textContent = title;
+      scene.querySelector('.desc').textContent = description;
+      scene.querySelector('.count b').textContent = String(index + 1).padStart(2, '0');
+      scene.style.setProperty('--progress', (index + 1) * 100 / total + '%');
       scene.querySelectorAll('.window>div').forEach((el,i) => el.hidden = i !== index);
     }
   }
@@ -256,7 +255,6 @@ function update() {
     active?.link.setAttribute('aria-current', 'location');
     selected = active;
   }
-  $('header').classList.toggle('compact',scrollY > 80);
   projects();
   processSteps();
 }
