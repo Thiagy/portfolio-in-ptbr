@@ -13,7 +13,7 @@ function buildGuide(project, duration, checksum) {
 }
 
 mkdirSync('dist', { recursive: true });
-for (const item of ['index.html', 'style.css', 'curriculo', 'fonts', 'imgs', 'src', 'tests', 'videos']) {
+for (const item of ['index.html', 'style.css', 'favicon.ico', 'curriculo', 'fonts', 'imgs', 'src', 'tests', 'videos']) {
   cpSync(item, `dist/${item}`, { recursive: true });
 }
 buildGuide('eixo-industrial', '22m50s', 'c92284a3f587feeb61d10720f086c3b60f159199799af09104db67cd23c0ceb4');

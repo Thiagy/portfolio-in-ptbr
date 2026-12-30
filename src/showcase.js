@@ -36,7 +36,8 @@ function autoplay(scene, advance) {
   const previews = [...scene.querySelectorAll('.slide video')];
   const blocked = new WeakSet();
   let visible = false;
-  let paused = !motion.matches;
+  // A preferência inicial pode ser alterada explicitamente pelo botão de reprodução.
+  let paused = !motion.matches || Boolean(navigator.connection?.saveData);
   let touching = false;
   let timer;
 
@@ -49,7 +50,7 @@ function autoplay(scene, advance) {
     live.setAttribute('aria-live', running ? 'off' : 'polite');
 
     for (const video of previews) {
-      if (video !== preview || !running || !motion.matches) {
+      if (video !== preview || !running) {
         video.pause();
         if (video !== preview) {
           blocked.delete(video);
@@ -65,7 +66,7 @@ function autoplay(scene, advance) {
     }
     if (running) {
       // Give slow connections a limit without cutting a normal preview short.
-      queueNext(preview && !blocked.has(preview) && motion.matches && !preview.error ? (preview.ended ? 800 : 35000) : 2800);
+      queueNext(preview && !blocked.has(preview) && !preview.error ? (preview.ended ? 800 : 35000) : 2800);
     }
   }
 
@@ -91,7 +92,7 @@ function autoplay(scene, advance) {
   toggle.hidden = false;
   toggle.onclick = () => setPaused(!paused);
   setPaused(paused);
-  motion.addEventListener('change', () => setPaused(!motion.matches));
+  motion.addEventListener('change', () => setPaused(!motion.matches || Boolean(navigator.connection?.saveData)));
   document.addEventListener('visibilitychange', schedule);
   scene.addEventListener('focusin', schedule);
   scene.addEventListener('focusout', () => queueMicrotask(schedule));
@@ -187,15 +188,16 @@ function sequence(selector, gallery) {
     }
     current = index;
     if (gallery) {
-      scene.querySelector('.gallery-status').textContent = slides[index].getAttribute('aria-label');
+      scene.querySelector('.gallery-status').textContent = panels[index].querySelector('strong').textContent;
       panels.forEach((panel, i) => { panel.hidden = i !== index; });
       slides.forEach((item, i) => {
         const pos = orbitOffset(i, index);
         item.style.setProperty('--angle', (orbitOffset(i, 0) - rotation) * orbitStep + 'deg');
         item.dataset.pos = pos;
         item.inert = Math.abs(pos) > 1;
-        item.tabIndex = !pos && item.matches('a') ? 0 : -1;
-        item.querySelectorAll('a').forEach(link => link.tabIndex = pos ? -1 : 0);
+        const name = panels[i].querySelector('strong').textContent;
+        item.setAttribute('aria-label', (pos ? 'Selecionar projeto ' : 'Assistir ao vídeo completo de ') + name);
+        item.tabIndex = pos ? -1 : 0;
       });
     } else {
       const [title, description] = steps[index];
@@ -321,20 +323,32 @@ addEventListener('resize', update);
 update();
 
 function intro() {
+  // O tempo de carregamento já conta para o limite da abertura.
+  const duration = 900;
+  const elapsed = performance.now();
+  if (elapsed > duration / 2) return;
   const layer = $('#intro');
   const canvas = layer.querySelector('canvas');
   const ctx = canvas.getContext('2d');
   if (!ctx) return;
+  layer.style.setProperty('--elapsed', elapsed + 'ms');
   layer.hidden = false;
   const w = canvas.width = innerWidth;
   const h = canvas.height = innerHeight;
   const metal = ctx.createLinearGradient(0,h*.42,0,h*.64);
   ['#06121c','#ededed','#00abf0','#b1c2cd','#ededed','#081b29','#00abf0','#112e42','#ededed'].forEach((color,i) => metal.addColorStop(i/8,color));
-  const drops = Array.from({length:550}, () => [Math.random()-.5,Math.random(),Math.random()*3]);
-  const start = performance.now();
+  const drops = Array.from({length:Math.min(550, Math.round(w * .55))}, () => [Math.random()-.5,Math.random(),Math.random()*3]);
+  // Não dependa do próximo quadro para encerrar a abertura em telas lentas.
+  const timeout = setTimeout(() => { layer.hidden = true; }, Math.max(0, duration - performance.now()));
   function draw(now) {
-    const t = (now-start)/1000;
-    if (t>2.5 || scrollY>10 || !motion.matches) { layer.hidden = true; return; }
+    if (layer.hidden) return;
+    const progress = now / duration;
+    if (progress >= 1 || scrollY > 10 || !motion.matches) {
+      clearTimeout(timeout);
+      layer.hidden = true;
+      return;
+    }
+    const t = progress * 2.5;
     ctx.clearRect(0,0,w,h);
     ctx.fillStyle = metal;
     ctx.globalAlpha = Math.max(0,Math.min(1,(1.15-t)*3));
@@ -361,10 +375,10 @@ function intro() {
   const values = [...document.querySelectorAll('.stats strong')].slice(1);
   const targets = values.map(el=>Number(el.textContent));
   function count(now) {
-    const fraction = Math.min(1,(now-start-2050)/950);
+    const fraction = Math.min(1,(now-710)/520);
     if (fraction >= 0) values.forEach((el,i)=>el.textContent=Math.round(targets[i]*fraction));
     if (fraction < 1) requestAnimationFrame(count);
   }
   requestAnimationFrame(count);
 }
-if (motion.matches && !location.hash && !scrollY) intro();
+if (motion.matches && !location.hash && !scrollY && !navigator.connection?.saveData) intro();
