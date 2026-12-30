@@ -26,9 +26,10 @@ nav a[aria-current],#menu,.talk,.jump,.actions [download],summary::after,li::bef
 .skip{position:fixed;top:-100px;z-index:30;background:var(--bg);padding:12px}
 .skip:focus{top:0}
 header,.stats{display:flex;align-items:center;justify-content:space-between;left:50%;transform:translateX(-50%);width:min(80%,1330px);background:#081b29db;backdrop-filter:blur(18px);border-radius:80px;border:1px solid var(--line);box-shadow:0 12px 34px #0005,inset 0 1px #ffffff0e}
-header{position:fixed;top:20px;z-index:20;width:min(93%,780px);padding:6px 10px 6px clamp(16px,2vw,30px);font-size:.89em;transition:background .3s}
+header{position:fixed;top:20px;z-index:20;width:min(93%,840px);padding:6px 10px 6px clamp(16px,2vw,30px);font-size:.89em;transition:background .3s}
 .logo{display:block;font:bold 2.45em/1 'Times New Roman',serif;letter-spacing:-.19em;padding-right:.2em;transform:scaleX(.88)}
 nav,.actions,.controls{display:flex;align-items:center;gap:2em}
+nav{gap:1.65em}
 .talk,.pill{display:inline-flex;align-items:center;border-radius:50px;padding:.85em 1.55em;border:1px solid var(--accent)}
 .talk svg,.pill svg{margin-left:.35em}
 .talk{padding:.65em 1.2em}
@@ -120,20 +121,31 @@ p{color:var(--text);margin:1em 0 1.55em;max-width:34em}
 .slide > video{width:100%;height:auto;aspect-ratio:16/9;pointer-events:none}
 a.slide:is(:hover,:focus-visible) .card-action,.slide a:is(:hover,:focus-visible){outline:2px solid white;outline-offset:1px}
 .wrap{padding:13vh var(--pad);scroll-margin:6vh}
-.bio,.grid{display:grid;grid-template-columns:1fr 1fr;gap:4vw}
-.bio h2,#servicos h2,#duvidas h2,.process h2{font-size:min(4.8vw,8vh)}
-.row,.grid a,.base,summary{display:flex;align-items:center;justify-content:space-between;border-top:1px solid var(--line);padding:1.2em 0}
-.row{margin-top:1.5em;gap:6%}
-.row b{margin-right:auto}
-.row img{width:38%;aspect-ratio:1.6;object-fit:cover;object-position:0 36%;border-radius:12px}
+.bio h2,.skills h2,#servicos h2,#duvidas h2,.process h2{font-size:min(4.8vw,8vh)}
+.grid a,.base,summary{display:flex;align-items:center;justify-content:space-between;border-top:1px solid var(--line);padding:1.2em 0}
 article, #duvidas details{background:var(--glass);border:1px solid var(--line);border-radius:24px;padding:2.3em}
-.bio details h3{margin-top:1em;font-size:1.6em}
-.bio article article{padding:1em}
+.bio,.skills{min-height:45svh;align-content:center;padding-block:clamp(92px,10vh,128px);scroll-margin-top:12px}
+.bio-content{max-width:46em;margin-inline:auto}
+.bio small,.bio h2,.skills{text-align:center}
+.bio p{max-width:none;line-height:1.65}
+.bio .lead{font-size:1.32em;font-weight:550;line-height:1.45;margin:1.35em 0 .8em;text-wrap:pretty}
+.bio summary{font-weight:650}
+.bio details:last-child{border-bottom:1px solid var(--line)}
+.bio article{padding:1.2em 1.5em;margin-bottom:1em;border-radius:16px}
+.bio article p{margin:0;color:var(--muted)}
+.bio article h3{margin:.25em 0;font-size:1.5em}
+.skills{background:var(--home)}
+.skill-groups{display:grid;grid-template-columns:repeat(3,1fr);max-width:1220px;margin:clamp(36px,4vw,64px) auto 0}
+.skill-groups>div{padding-inline:clamp(18px,3vw,56px)}
+.skill-groups>div+div{border-left:1px solid var(--line)}
+.skill-groups svg{width:2.3em;display:block;margin:0 auto 1em;fill:none;stroke:var(--accent);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.skill-groups h3{font-size:clamp(24px,2.2vw,36px)}
+.skill-groups p{margin:.85em auto 0;color:#c1d2de;line-height:1.65;text-wrap:balance}
 summary::after{content:'+';font-size:1.3em}
 details[open]>summary::after{content:'−'}
 details{scroll-margin:110px}
 #servicos{border-radius:3vw}
-.grid{grid-template-columns:repeat(4,1fr);gap:1.25vw;margin-top:6vh}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.25vw;margin-top:6vh}
 .grid article{background:var(--second);color:var(--text);padding:1.6vw;box-shadow:0 16px 30px #0003;overflow:hidden}
 .devices{height:15vw;position:relative;perspective:700px}
 .devices img{height:80%;position:absolute;left:14%;border-radius:9%;border:3px solid #555;box-shadow:0 12px 25px black;transform:rotateY(30deg) rotateZ(-9deg);filter:grayscale(1);transition:.5s}
@@ -183,7 +195,7 @@ footer .pill{margin-bottom:1em}
 @media(max-width:760px){
 header{width:93%;padding:6px 10px 6px 18px}
 nav{display:none;position:absolute;top:115%;left:0;width:100%;padding:20px;background:var(--bg);border-radius:18px;color:var(--text);box-shadow:0 12px 20px #0005}
-nav.open{display:grid;gap:0}nav a{padding:12px}
+nav.open{display:grid;gap:0;max-height:calc(100dvh - 96px);overflow-y:auto}nav a{padding:12px}
 .talk{margin-left:auto;margin-right:10px}
 #menu{display:block}
 .scene{height:auto;min-height:0;display:block;padding-top:98px}
@@ -210,8 +222,11 @@ h2{font-size:12vw}
 .count i{width:26vw}
 .desc{margin-bottom:0;min-height:62px}
 .wrap{padding-block:68px}
-.bio,.grid{grid-template-columns:1fr;gap:24px}
-.bio h2,#servicos h2,#duvidas h2,.process h2{font-size:10vw}
+.grid{grid-template-columns:1fr;gap:24px}
+.bio,.skills{padding-block:88px 56px}
+.skill-groups{grid-template-columns:1fr;gap:28px}
+.skill-groups>div+div{border-left:0;border-top:1px solid var(--line);padding-top:28px}
+.bio h2,.skills h2,#servicos h2,#duvidas h2,.process h2{font-size:10vw}
 .grid article{padding:6vw}
 .devices{height:58vw;width:80%;margin:auto}
 .process .count{margin-top:68vw}
@@ -256,7 +271,7 @@ footer.scene{padding-top:120px}
 @media(prefers-reduced-motion:reduce){.window .chat span{animation:none}}
 @media(prefers-reduced-motion:no-preference){
 @supports(animation-timeline:view()){
-.bio .row,.grid article,#duvidas details{animation:enter linear both;animation-timeline:view();animation-range:entry 0% entry 48%}
+.grid article,#duvidas details{animation:enter linear both;animation-timeline:view();animation-range:entry 0% entry 48%}
 }
 }
 
