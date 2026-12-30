@@ -175,8 +175,10 @@ function sequence(selector, gallery) {
   const track = scene.parentElement;
   const controls = scene.querySelectorAll('button:not(#autoplay)');
   const panels = [...scene.querySelectorAll('.project-links')];
+  const project = gallery && new URLSearchParams(location.search).get('projeto');
+  const initial = project ? Math.max(0, slides.findIndex(slide => slide.dataset.project === project)) : 0;
   let current = -1;
-  let rotation = 0;
+  let rotation = initial ? orbitOffset(initial, 0) : 0;
   const total = gallery ? slides.length : steps.length;
   function render(index) {
     if (index === current && !gallery) return;
@@ -237,7 +239,7 @@ function sequence(selector, gallery) {
       if (Math.abs(dx) > Math.max(45, Math.abs(e.changedTouches[0].clientY))) go(current + (dx < 0 ? 1 : -1));
     });
   }
-  render(0);
+  render(initial);
   return () => {
     if (!pinned()) return;
     const progress = -track.getBoundingClientRect().top / distance();

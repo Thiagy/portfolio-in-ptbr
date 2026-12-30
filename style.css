@@ -101,7 +101,7 @@ p{color:var(--text);margin:1em 0 1.55em;max-width:34em}
 }
 .slide[data-pos="0"]:hover{box-shadow:0 15px 40px #000a,0 0 0 1px var(--accent)}
 .slide[inert]{pointer-events:none}
-.s0{--angle:0deg}.s1{--angle:45deg}
+.s0{--angle:0deg}.s1{--angle:36deg}
 .slide img{width:48%;height:100%;object-fit:cover;object-position:top}
 .slide div{padding:5%;width:52%;font-size:1vw}
 .slide strong{font-size:1.9em;display:block;line-height:1.15}
@@ -274,10 +274,10 @@ footer.scene{padding-top:120px}
 /* Nitidez de exibição sem alterar a geometria ou a transparência do arquivo. */
 .portrait,.stage>img{filter:url("#nitidez-retrato")}
 
-/* Keep all eight positions visible without crowding the foreground actions. */
+/* Reduz a opacidade dos cartões no fundo da órbita. */
 .slide[inert]{opacity:.72}
-.slide[data-pos="4"],.slide[data-pos="-4"]{opacity:.42}
-@media(max-width:760px){.slide[inert]{opacity:.5}.slide[data-pos="4"],.slide[data-pos="-4"]{opacity:.25}}
+.slide:is([data-pos="4"],[data-pos="-4"],[data-pos="5"]){opacity:.42}
+@media(max-width:760px){.slide[inert]{opacity:.5}.slide:is([data-pos="4"],[data-pos="-4"],[data-pos="5"]){opacity:.25}}
 
 
 /* A órbita usa 72% da largura disponível e tem o retrato como centro. */
