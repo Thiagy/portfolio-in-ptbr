@@ -83,7 +83,7 @@ function autoplay(scene, advance) {
 
   function setPaused(value) {
     paused = value;
-    toggle.textContent = paused ? '▶' : 'Ⅱ';
+    toggle.classList.toggle('playing', !paused);
     toggle.setAttribute('aria-label', paused ? 'Retomar rotação' : 'Pausar rotação');
     schedule();
   }
@@ -246,6 +246,56 @@ function sequence(selector, gallery) {
     render(Math.max(0,Math.min(4, Math.round(progress * 4))));
   };
 }
+// Mantém válidos os links compartilhados quando todos os projetos estavam na órbita.
+const projectUrl = new URL(location.href);
+const requestedProject = document.getElementById(projectUrl.searchParams.get('projeto'));
+if (requestedProject?.matches('.feature-card') && (!location.hash || location.hash === '#latest-projects')) {
+  projectUrl.searchParams.delete('projeto');
+  projectUrl.hash = requestedProject.id;
+  history.replaceState(history.state, '', projectUrl);
+  requestedProject.scrollIntoView();
+}
+
+function setupPreview(card) {
+  const video = card.querySelector('video');
+  const button = card.querySelector('.preview-toggle');
+  const name = card.querySelector('h3').textContent;
+  let visible = false;
+  let enabled = motion.matches && !navigator.connection?.saveData;
+
+  function showState() {
+    button.classList.toggle('playing', !video.paused);
+    const action = video.paused ? 'Reproduzir' : 'Pausar';
+    button.setAttribute('aria-label', action + ' prévia de ' + name);
+  }
+  function updatePreview() {
+    if (!visible || !enabled || document.hidden) {
+      video.pause();
+    } else if (video.paused) {
+      video.play().catch(showState);
+    }
+  }
+
+  video.addEventListener('play', showState);
+  video.addEventListener('pause', showState);
+  video.addEventListener('error', () => { button.hidden = true; });
+  button.hidden = false;
+  button.addEventListener('click', () => {
+    enabled = video.paused;
+    updatePreview();
+  });
+  motion.addEventListener('change', () => {
+    enabled = motion.matches && !navigator.connection?.saveData;
+    updatePreview();
+  });
+  document.addEventListener('visibilitychange', updatePreview);
+  new IntersectionObserver(([entry]) => {
+    visible = entry.intersectionRatio >= .45;
+    updatePreview();
+  }, {threshold: .45}).observe(video);
+}
+document.querySelectorAll('.feature-card').forEach(setupPreview);
+
 const projects = sequence('.gallery', true);
 const processSteps = sequence('.process', false);
 const sections = [...document.querySelectorAll('#nav a, header .talk')].map(link => ({
