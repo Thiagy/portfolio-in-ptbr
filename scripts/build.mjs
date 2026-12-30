@@ -20,7 +20,7 @@ mkdirSync('dist', { recursive: true });
 for (const item of ['index.html', 'style.css', 'favicon.ico', 'curriculo', 'fonts', 'imgs', 'src', 'tests', 'videos']) {
   cpSync(item, `dist/${item}`, { recursive: true });
 }
-buildVideo('orla', 'orla-tour-9m55s', 21, '8d79aeeb69d4b0de443b5c37f42abda7dc6e9e07b0eac1635c96a2208a38403b');
+buildVideo('orla', 'orla-tour-9m55s', 21, 'b84a67b3c133b925c7e64bdcf432d0564797bebf2ddae29a39e1b3c568fb7390');
 buildVideo('barbearia', 'barbearia-tour-9m55s', 20, '6b10666f6ae2ca6c2664bca3941abbb066e9957bf423151fa362ca7991baa0d4');
 buildVideo('salao', 'salao-tour-9m55s', 19, 'd6fde9ec6ed576e366eacd2356cd79c993d520ea7adfdebd8d50c951e9d43117');
 buildVideo('esmalteria', 'esmalteria-tour-9m55s', 22, 'a56b1b2a6d0acb9c3012d3253dbaa0616ac214fdc35b05a77f5bff1d3aa14f9c');
