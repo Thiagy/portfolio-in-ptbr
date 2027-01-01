@@ -26,7 +26,8 @@ nav a[aria-current],#menu,.talk,.jump,.actions [download],summary::after,li::bef
 .skip{position:fixed;top:-100px;z-index:30;background:var(--bg);padding:12px}
 .skip:focus{top:0}
 header,.stats{display:flex;align-items:center;justify-content:space-between;background:#081b29db;backdrop-filter:blur(18px);border-radius:80px;border:1px solid var(--line);box-shadow:0 12px 34px #0005,inset 0 1px #ffffff0e}
-header{position:fixed;top:20px;left:50%;transform:translateX(-50%);z-index:20;width:min(93%,840px);padding:6px 10px 6px clamp(16px,2vw,30px);font-size:.89em;transition:background .3s}
+header{position:fixed;top:20px;left:50%;transform:translateX(-50%);z-index:20;width:min(93%,840px);padding:6px 10px 6px clamp(16px,2vw,30px);font-size:.89em;transition:transform .35s ease,background .3s}
+header.header-hidden{transform:translate(-50%,calc(-100% - 24px))}
 .logo{display:block;font:bold 2.45em/1 'Times New Roman',serif;letter-spacing:-.19em;padding-right:.2em;transform:scaleX(.88)}
 nav,.actions,.controls{display:flex;align-items:center;gap:2em}
 nav{gap:1.65em}
