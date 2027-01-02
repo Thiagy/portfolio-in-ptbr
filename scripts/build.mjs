@@ -20,6 +20,12 @@ mkdirSync('dist', { recursive: true });
 for (const item of ['index.html', 'style.css', 'favicon.ico', 'curriculo', 'fonts', 'imgs', 'src', 'tests', 'videos']) {
   cpSync(item, `dist/${item}`, { recursive: true });
 }
+// Monta o currículo em PDF a partir do texto guardado no repositório.
+const curriculo = Buffer.from(readFileSync('media/curriculo/thiago-curriculo.pdf.b64', 'utf8').replace(/\s/g, ''), 'base64');
+if (createHash('sha256').update(curriculo).digest('hex') !== '8da7b8f7b23b4bd5de21623a82079a0787d57be23ab71ec4b1a1bd13a4266f1e') {
+  throw new Error('O currículo está incompleto ou foi alterado.');
+}
+writeFileSync('dist/curriculo/thiago-curriculo.pdf', curriculo);
 buildVideo('orla', 'orla-tour-9m55s', 21, 'b84a67b3c133b925c7e64bdcf432d0564797bebf2ddae29a39e1b3c568fb7390');
 buildVideo('barbearia', 'barbearia-tour-9m55s', 20, '6b10666f6ae2ca6c2664bca3941abbb066e9957bf423151fa362ca7991baa0d4');
 buildVideo('salao', 'salao-tour-9m55s', 19, 'd6fde9ec6ed576e366eacd2356cd79c993d520ea7adfdebd8d50c951e9d43117');
